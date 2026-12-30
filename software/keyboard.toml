@@ -33,39 +33,33 @@ map = """
 [keymap]
 layers = 4
 
-# 3l (https://github.com/jackrosenthal/threelayout), done in the keyboard: it sends ordinary
-# US-QWERTY keycodes, so set the computer to US English, not to 3l.
-# 3l's 3x10 block sits on columns 1-10. Its Sym and Num modifiers are on the inner thumbs:
-#   left inner thumb = Num (layer 1), right inner thumb = Sym (layer 2), both = layer 3.
-# Thumbs, left: LCtrl (outer) Space Num (inner)  |  right: Sym (inner) Enter LShift (outer)
-# Shift+comma, Shift+period and Shift+semicolon type the same character again, and Shift on
-# the Num layer gives hex digits A-F and ( ), as in 3l: see [behavior.fork] below.
-# Not carried over: 3l's Greek letters (Shift+Sym) and arrows/math symbols (Sym+Num), which
-# a keyboard can't type portably; Sym+Num is the system layer here instead.
-# No = key does nothing.  _ = transparent (falls through to the layer below).
+# Ported from the ESP32 keybo firmware (src/bin/main.rs). Columns read left to right across
+# the whole keyboard; the old right-half arrays ran outer->inner, so they are reversed here.
+# Thumbs, left: LCtrl (outer) Space MO(1) (inner)  |  right: MO(2) (inner) Enter LShift (outer)
+# No = key does nothing (the old HID_KEY_NONE).  _ = transparent (falls through to the layer below).
 
 [[keymap.layer]] # layer 0: base
 keys = """
-Escape Q      F      U      Y      Z          X      K      C      W      B         LeftBracket
-Tab    O      H      E      A      I          D      R      T      N      S         Backspace
-LGui   Comma  M      Dot    J      Semicolon  G      L      P      V      RightBracket LAlt
+Escape Q      W      E      R      T          Y      U      I      O      P         No
+Tab    A      S      D      F      G          H      J      K      L      Semicolon Backspace
+No     Z      X      C      V      B          N      M      Comma  Dot    No        No
                      LCtrl  Space  MO(1)      MO(2)  Enter  LShift
 """
 
-[[keymap.layer]] # layer 1 (hold left inner thumb), 3l's Num: navigation on the left, numbers on the right
+[[keymap.layer]] # layer 1 (hold left inner thumb): numpad on the left, navigation on the right
 keys = """
-_      PageUp Backspace Up  Delete PageDown   No     Kc1    Kc2    Kc3    No        _
-_      Home   Left   Down   Right  End        Dot    Kc4    Kc5    Kc6    No        _
-_      Slash  WM(Kc8, LShift) Minus WM(Equal, LShift) Comma   Kc0    Kc7    Kc8    Kc9    No        _
-                     _      _      _          _      _      _
+Escape No     Kc7    Kc8    Kc9    No         No     LAlt   Tab    No     No        No
+Tab    Kc0    Kc4    Kc5    Kc6    Enter      LGui   Left   Down   Up     Right     Backspace
+No     No     Kc1    Kc2    Kc3    Dot        No     Home   No     PrintScreen End   No
+                     LCtrl  Space  MO(1)      MO(2)  Enter  LShift
 """
 
-[[keymap.layer]] # layer 2 (hold right inner thumb), 3l's Sym
+[[keymap.layer]] # layer 2 (hold right inner thumb): symbols
 keys = """
-_      WM(Quote, LShift)  WM(Minus, LShift)  LeftBracket              RightBracket              WM(Kc6, LShift)    WM(Kc1, LShift)      WM(Comma, LShift)  WM(Dot, LShift)  Equal  WM(Kc7, LShift)        _
-_      Slash              Minus              WM(LeftBracket, LShift)  WM(RightBracket, LShift)  WM(Kc8, LShift)    WM(Slash, LShift)    WM(Kc9, LShift)    WM(Kc0, LShift)  Quote  WM(Semicolon, LShift)  _
-_      WM(Kc3, LShift)    WM(Kc4, LShift)    WM(Backslash, LShift)    WM(Grave, LShift)         Grave              WM(Equal, LShift)    WM(Kc5, LShift)    Backslash        WM(Kc2, LShift)  No     _
-                                             _                        _                         _                  _                    _                  _
+Escape          WM(Quote, LShift) WM(Minus, LShift) LeftBracket                   RightBracket                   WM(Kc6, LShift)      WM(Kc1, LShift)     WM(Comma, LShift) WM(Dot, LShift)   Equal              WM(Kc7, LShift)         No
+No              Slash             Minus             WM(LeftBracket, LShift)       WM(RightBracket, LShift)       WM(Kc8, LShift)      WM(Slash, LShift)   WM(Kc9, LShift)   WM(Kc0, LShift)   Quote              WM(Semicolon, LShift)   Backspace
+No              WM(Kc3, LShift)   WM(Kc4, LShift)   WM(Backslash, LShift)         WM(Grave, LShift)              Grave                WM(Equal, LShift)   WM(Kc5, LShift)   Backslash         WM(Kc2, LShift)    No                      No
+                                                    LCtrl                         Space                          MO(1)                MO(2)               Enter             LShift
 """
 
 [[keymap.layer]] # layer 3 (hold BOTH inner thumbs): Bluetooth, USB, battery, lighting and bootloader
@@ -100,25 +94,6 @@ upper = 1
 lower = 2
 adjust = 3
 
-# 3l's Shift rules. A fork swaps a key's output while Shift is held; Shift itself is dropped
-# from the output unless kept_modifiers keeps it.
-[behavior.fork]
-forks = [
-  # Shift doesn't change , . ;  (< > : are on the Sym layer)
-  { trigger = "Comma", negative_output = "Comma", positive_output = "Comma", match_any = "LShift|RShift" },
-  { trigger = "Dot", negative_output = "Dot", positive_output = "Dot", match_any = "LShift|RShift" },
-  { trigger = "Semicolon", negative_output = "Semicolon", positive_output = "Semicolon", match_any = "LShift|RShift" },
-  # Shift on the Num layer: hex digits A-F on 1-6 and ( ) on 7 8 (digits only exist on that layer)
-  { trigger = "Kc1", negative_output = "Kc1", positive_output = "A", match_any = "LShift|RShift", kept_modifiers = "LShift|RShift" },
-  { trigger = "Kc2", negative_output = "Kc2", positive_output = "B", match_any = "LShift|RShift", kept_modifiers = "LShift|RShift" },
-  { trigger = "Kc3", negative_output = "Kc3", positive_output = "C", match_any = "LShift|RShift", kept_modifiers = "LShift|RShift" },
-  { trigger = "Kc4", negative_output = "Kc4", positive_output = "D", match_any = "LShift|RShift", kept_modifiers = "LShift|RShift" },
-  { trigger = "Kc5", negative_output = "Kc5", positive_output = "E", match_any = "LShift|RShift", kept_modifiers = "LShift|RShift" },
-  { trigger = "Kc6", negative_output = "Kc6", positive_output = "F", match_any = "LShift|RShift", kept_modifiers = "LShift|RShift" },
-  { trigger = "Kc7", negative_output = "Kc7", positive_output = "Kc9", match_any = "LShift|RShift", kept_modifiers = "LShift|RShift" },
-  { trigger = "Kc8", negative_output = "Kc8", positive_output = "Kc0", match_any = "LShift|RShift", kept_modifiers = "LShift|RShift" },
-]
-
 # Event channel sizes: RMK's defaults plus one subscriber for each of our tasks
 # (src/led_task.rs, src/power_log.rs) that listens to the event.
 [event.keyboard]
@@ -142,7 +117,6 @@ subs = 2
 enabled = true
 
 [rmk]
-fork_max_num = 11 # the 3l Shift rules in [behavior.fork] (RMK default: 8)
 # Sleep after 60 s idle: the central drops to a slow link to the right half to save battery.
 split_central_sleep_timeout_seconds = 60
 

@@ -1,0 +1,491 @@
+** Drc report for keybo_nrf.kicad_pcb **
+** Created on 2026-10-13T21:48:49 **
+** Report includes: Exclusions **
+
+** Found 119 DRC violations **
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.2000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(221.2250 mm, 86.6750 mm): Rectangle on Edge.Cuts
+    @(232.1500 mm, 91.2500 mm): Track [GND] on B.Cu, length 0.9000 mm
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.2000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(221.2250 mm, 86.6750 mm): Rectangle on Edge.Cuts
+    @(232.1500 mm, 91.2500 mm): Track [GND] on B.Cu, length 2.6000 mm
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.2000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(221.2250 mm, 86.6750 mm): Rectangle on Edge.Cuts
+    @(231.2500 mm, 91.2500 mm): Track [GND] on B.Cu, length 1.7678 mm
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.2000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(221.2250 mm, 86.6750 mm): Rectangle on Edge.Cuts
+    @(224.1500 mm, 91.2500 mm): Track [GND] on B.Cu, length 1.3000 mm
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.2000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(221.2250 mm, 86.6750 mm): Rectangle on Edge.Cuts
+    @(225.4000 mm, 92.5000 mm): Track [GND] on B.Cu, length 1.7678 mm
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.0000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(354.8780 mm, 64.6260 mm): Segment on Edge.Cuts
+    @(353.9840 mm, 86.9725 mm): Pad 2 [GND] of SW7 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.0000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(354.8780 mm, 64.6260 mm): Segment on Edge.Cuts
+    @(353.9840 mm, 106.0235 mm): Pad 2 [GND] of SW13 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.0000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(354.8780 mm, 64.6260 mm): Segment on Edge.Cuts
+    @(353.9840 mm, 67.9215 mm): Pad 2 [GND] of SW1 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(240.7030 mm, 135.2797 mm): Segment of D1 on Edge.Cuts
+    @(242.3494 mm, 137.1106 mm): Pad 1 [VLED] of D1 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(240.7030 mm, 135.2797 mm): Segment of D1 on Edge.Cuts
+    @(241.8858 mm, 135.6840 mm): Pad 2 [/Keys and LEDs/LED_D2] of D1 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(238.3965 mm, 139.1836 mm): Segment of D1 on Edge.Cuts
+    @(236.7501 mm, 137.3527 mm): Pad 3 [GND] of D1 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(238.3965 mm, 139.1836 mm): Segment of D1 on Edge.Cuts
+    @(237.2137 mm, 138.7793 mm): Pad 4 [/Keys and LEDs/LED_D1] of D1 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(328.1330 mm, 75.2215 mm): Segment of D12 on Edge.Cuts
+    @(329.1330 mm, 77.4715 mm): Pad 1 [VLED] of D12 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(328.1330 mm, 75.2215 mm): Segment of D12 on Edge.Cuts
+    @(329.1330 mm, 75.9715 mm): Pad 2 [/Keys and LEDs/LED_D19] of D12 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(324.7330 mm, 78.2215 mm): Segment of D12 on Edge.Cuts
+    @(323.7330 mm, 75.9715 mm): Pad 3 [GND] of D12 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(324.7330 mm, 78.2215 mm): Segment of D12 on Edge.Cuts
+    @(323.7330 mm, 77.4715 mm): Pad 4 [/Keys and LEDs/LED_D18] of D12 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(271.0310 mm, 89.5122 mm): Segment of D4 on Edge.Cuts
+    @(272.0310 mm, 91.7622 mm): Pad 1 [VLED] of D4 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(271.0310 mm, 89.5122 mm): Segment of D4 on Edge.Cuts
+    @(272.0310 mm, 90.2622 mm): Pad 2 [/Keys and LEDs/LED_D9] of D4 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(267.6310 mm, 92.5122 mm): Segment of D4 on Edge.Cuts
+    @(266.6310 mm, 90.2622 mm): Pad 3 [GND] of D4 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(267.6310 mm, 92.5122 mm): Segment of D4 on Edge.Cuts
+    @(266.6310 mm, 91.7622 mm): Pad 4 [/Keys and LEDs/LED_D8] of D4 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(290.0820 mm, 68.0750 mm): Segment of D14 on Edge.Cuts
+    @(291.0820 mm, 70.3250 mm): Pad 1 [VLED] of D14 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(290.0820 mm, 68.0750 mm): Segment of D14 on Edge.Cuts
+    @(291.0820 mm, 68.8250 mm): Pad 2 [/Keys and LEDs/LED_D13] of D14 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(286.6820 mm, 71.0750 mm): Segment of D14 on Edge.Cuts
+    @(285.6820 mm, 68.8250 mm): Pad 3 [GND] of D14 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(286.6820 mm, 71.0750 mm): Segment of D14 on Edge.Cuts
+    @(285.6820 mm, 70.3250 mm): Pad 4 [/Keys and LEDs/LED_D12] of D14 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(251.9800 mm, 72.8474 mm): Segment of D16 on Edge.Cuts
+    @(252.9800 mm, 75.0974 mm): Pad 1 [VLED] of D16 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(251.9800 mm, 72.8474 mm): Segment of D16 on Edge.Cuts
+    @(252.9800 mm, 73.5974 mm): Pad 2 [/Keys and LEDs/LED_D7] of D16 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(248.5800 mm, 75.8474 mm): Segment of D16 on Edge.Cuts
+    @(247.5800 mm, 73.5974 mm): Pad 3 [GND] of D16 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(248.5800 mm, 75.8474 mm): Segment of D16 on Edge.Cuts
+    @(247.5800 mm, 75.0974 mm): Pad 4 [/Keys and LEDs/LED_D6] of D16 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(328.1330 mm, 94.2725 mm): Segment of D9 on Edge.Cuts
+    @(329.1330 mm, 96.5225 mm): Pad 1 [VLED] of D9 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(328.1330 mm, 94.2725 mm): Segment of D9 on Edge.Cuts
+    @(329.1330 mm, 95.0225 mm): Pad 2 [/Keys and LEDs/LED_D18] of D9 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(324.7330 mm, 97.2725 mm): Segment of D9 on Edge.Cuts
+    @(323.7330 mm, 95.0225 mm): Pad 3 [GND] of D9 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(324.7330 mm, 97.2725 mm): Segment of D9 on Edge.Cuts
+    @(323.7330 mm, 96.5225 mm): Pad 4 [/Keys and LEDs/LED_D17] of D9 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3888 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(216.8780 mm, 63.1260 mm): Arc on Edge.Cuts
+    @(217.3220 mm, 61.5960 mm): Pad S3 [GND] of J1 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.4670 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(216.8780 mm, 60.1260 mm): Segment on Edge.Cuts
+    @(227.5420 mm, 61.5960 mm): Pad S4 [GND] of J1 on B.Cu
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning (excluded)
+    @(216.8780 mm, 60.1260 mm): Segment on Edge.Cuts
+    @(217.9620 mm, 60.2360 mm): Segment of J1 on B.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning (excluded)
+    @(216.8780 mm, 60.1260 mm): Segment on Edge.Cuts
+    @(226.9020 mm, 58.7460 mm): Segment of J1 on B.Silkscreen
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(271.0310 mm, 70.4612 mm): Segment of D19 on Edge.Cuts
+    @(272.0310 mm, 72.7112 mm): Pad 1 [VLED] of D19 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(271.0310 mm, 70.4612 mm): Segment of D19 on Edge.Cuts
+    @(272.0310 mm, 71.2112 mm): Pad 2 [/Keys and LEDs/LED_D8] of D19 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(267.6310 mm, 73.4612 mm): Segment of D19 on Edge.Cuts
+    @(266.6310 mm, 71.2112 mm): Pad 3 [GND] of D19 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(267.6310 mm, 73.4612 mm): Segment of D19 on Edge.Cuts
+    @(266.6310 mm, 72.7112 mm): Pad 4 [/Keys and LEDs/LED_D7] of D19 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(279.3810 mm, 129.1632 mm): Segment of D7 on Edge.Cuts
+    @(280.3810 mm, 131.4132 mm): Pad 1 [VLED] of D7 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(279.3810 mm, 129.1632 mm): Segment of D7 on Edge.Cuts
+    @(280.3810 mm, 129.9132 mm): Pad 2 [/Keys and LEDs/LED_D4] of D7 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(275.9810 mm, 132.1632 mm): Segment of D7 on Edge.Cuts
+    @(274.9810 mm, 129.9132 mm): Pad 3 [GND] of D7 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(275.9810 mm, 132.1632 mm): Segment of D7 on Edge.Cuts
+    @(274.9810 mm, 131.4132 mm): Pad 4 [/Keys and LEDs/LED_D3] of D7 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(271.0310 mm, 108.5632 mm): Segment of D3 on Edge.Cuts
+    @(272.0310 mm, 110.8132 mm): Pad 1 [VLED] of D3 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(271.0310 mm, 108.5632 mm): Segment of D3 on Edge.Cuts
+    @(272.0310 mm, 109.3132 mm): Pad 2 [/Keys and LEDs/LED_D10] of D3 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(267.6310 mm, 111.5632 mm): Segment of D3 on Edge.Cuts
+    @(266.6310 mm, 109.3132 mm): Pad 3 [GND] of D3 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(267.6310 mm, 111.5632 mm): Segment of D3 on Edge.Cuts
+    @(266.6310 mm, 110.8132 mm): Pad 4 [/Keys and LEDs/LED_D9] of D3 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(328.1330 mm, 113.3235 mm): Segment of D6 on Edge.Cuts
+    @(329.1330 mm, 115.5735 mm): Pad 1 [VLED] of D6 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(328.1330 mm, 113.3235 mm): Segment of D6 on Edge.Cuts
+    @(329.1330 mm, 114.0735 mm): Pad 2 [/Keys and LEDs/LED_D17] of D6 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(324.7330 mm, 116.3235 mm): Segment of D6 on Edge.Cuts
+    @(323.7330 mm, 114.0735 mm): Pad 3 [GND] of D6 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(324.7330 mm, 116.3235 mm): Segment of D6 on Edge.Cuts
+    @(323.7330 mm, 115.5735 mm): Pad 4 [/Keys and LEDs/LED_D16] of D6 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(290.0820 mm, 87.1260 mm): Segment of D11 on Edge.Cuts
+    @(291.0820 mm, 89.3760 mm): Pad 1 [VLED] of D11 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(290.0820 mm, 87.1260 mm): Segment of D11 on Edge.Cuts
+    @(291.0820 mm, 87.8760 mm): Pad 2 [/Keys and LEDs/LED_D12] of D11 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(286.6820 mm, 90.1260 mm): Segment of D11 on Edge.Cuts
+    @(285.6820 mm, 87.8760 mm): Pad 3 [GND] of D11 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(286.6820 mm, 90.1260 mm): Segment of D11 on Edge.Cuts
+    @(285.6820 mm, 89.3760 mm): Pad 4 [/Keys and LEDs/LED_D11] of D11 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(309.1330 mm, 89.5122 mm): Segment of D20 on Edge.Cuts
+    @(310.1330 mm, 91.7622 mm): Pad 1 [VLED] of D20 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(309.1330 mm, 89.5122 mm): Segment of D20 on Edge.Cuts
+    @(310.1330 mm, 90.2622 mm): Pad 2 [/Keys and LEDs/LED_D15] of D20 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(305.7330 mm, 92.5122 mm): Segment of D20 on Edge.Cuts
+    @(304.7330 mm, 90.2622 mm): Pad 3 [GND] of D20 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(305.7330 mm, 92.5122 mm): Segment of D20 on Edge.Cuts
+    @(304.7330 mm, 91.7622 mm): Pad 4 [/Keys and LEDs/LED_D14] of D20 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(290.0820 mm, 106.1770 mm): Segment of D8 on Edge.Cuts
+    @(291.0820 mm, 108.4270 mm): Pad 1 [VLED] of D8 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(290.0820 mm, 106.1770 mm): Segment of D8 on Edge.Cuts
+    @(291.0820 mm, 106.9270 mm): Pad 2 [/Keys and LEDs/LED_D11] of D8 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(286.6820 mm, 109.1770 mm): Segment of D8 on Edge.Cuts
+    @(285.6820 mm, 106.9270 mm): Pad 3 [GND] of D8 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(286.6820 mm, 109.1770 mm): Segment of D8 on Edge.Cuts
+    @(285.6820 mm, 108.4270 mm): Pad 4 [/Keys and LEDs/LED_D10] of D8 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(347.1840 mm, 94.2725 mm): Segment of D18 on Edge.Cuts
+    @(348.1840 mm, 96.5225 mm): Pad 1 [VLED] of D18 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(347.1840 mm, 94.2725 mm): Segment of D18 on Edge.Cuts
+    @(348.1840 mm, 95.0225 mm): Pad 2 [/Keys and LEDs/LED_D21] of D18 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(343.7840 mm, 97.2725 mm): Segment of D18 on Edge.Cuts
+    @(342.7840 mm, 95.0225 mm): Pad 3 [GND] of D18 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(343.7840 mm, 97.2725 mm): Segment of D18 on Edge.Cuts
+    @(342.7840 mm, 96.5225 mm): Pad 4 [/Keys and LEDs/LED_D20] of D18 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(309.1330 mm, 108.5632 mm): Segment of D5 on Edge.Cuts
+    @(310.1330 mm, 110.8132 mm): Pad 1 [VLED] of D5 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(309.1330 mm, 108.5632 mm): Segment of D5 on Edge.Cuts
+    @(310.1330 mm, 109.3132 mm): Pad 2 [/Keys and LEDs/LED_D16] of D5 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(305.7330 mm, 111.5632 mm): Segment of D5 on Edge.Cuts
+    @(304.7330 mm, 109.3132 mm): Pad 3 [GND] of D5 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(305.7330 mm, 111.5632 mm): Segment of D5 on Edge.Cuts
+    @(304.7330 mm, 110.8132 mm): Pad 4 [/Keys and LEDs/LED_D15] of D5 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.1000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(221.2250 mm, 86.6750 mm): Rectangle on Edge.Cuts
+    @(232.1500 mm, 91.2500 mm): Pad 1 [GND] of U4 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.1000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(221.2250 mm, 86.6750 mm): Rectangle on Edge.Cuts
+    @(222.8500 mm, 91.2500 mm): Pad 55 [GND] of U4 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(347.1840 mm, 113.3235 mm): Segment of D21 on Edge.Cuts
+    @(348.1840 mm, 115.5735 mm): Pad 1 [VLED] of D21 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(347.1840 mm, 113.3235 mm): Segment of D21 on Edge.Cuts
+    @(348.1840 mm, 114.0735 mm): Pad 2 [unconnected-(D21-DOUT-Pad2)] of D21 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(343.7840 mm, 116.3235 mm): Segment of D21 on Edge.Cuts
+    @(342.7840 mm, 114.0735 mm): Pad 3 [GND] of D21 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(343.7840 mm, 116.3235 mm): Segment of D21 on Edge.Cuts
+    @(342.7840 mm, 115.5735 mm): Pad 4 [/Keys and LEDs/LED_D21] of D21 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(347.1840 mm, 75.2215 mm): Segment of D15 on Edge.Cuts
+    @(348.1840 mm, 77.4715 mm): Pad 1 [VLED] of D15 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(347.1840 mm, 75.2215 mm): Segment of D15 on Edge.Cuts
+    @(348.1840 mm, 75.9715 mm): Pad 2 [/Keys and LEDs/LED_D20] of D15 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(343.7840 mm, 78.2215 mm): Segment of D15 on Edge.Cuts
+    @(342.7840 mm, 75.9715 mm): Pad 3 [GND] of D15 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(343.7840 mm, 78.2215 mm): Segment of D15 on Edge.Cuts
+    @(342.7840 mm, 77.4715 mm): Pad 4 [/Keys and LEDs/LED_D19] of D15 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(309.1330 mm, 70.4612 mm): Segment of D17 on Edge.Cuts
+    @(310.1330 mm, 72.7112 mm): Pad 1 [VLED] of D17 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(309.1330 mm, 70.4612 mm): Segment of D17 on Edge.Cuts
+    @(310.1330 mm, 71.2112 mm): Pad 2 [/Keys and LEDs/LED_D14] of D17 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(305.7330 mm, 73.4612 mm): Segment of D17 on Edge.Cuts
+    @(304.7330 mm, 71.2112 mm): Pad 3 [GND] of D17 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(305.7330 mm, 73.4612 mm): Segment of D17 on Edge.Cuts
+    @(304.7330 mm, 72.7112 mm): Pad 4 [/Keys and LEDs/LED_D13] of D17 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(259.8001 mm, 130.6669 mm): Segment of D2 on Edge.Cuts
+    @(261.1398 mm, 132.7328 mm): Pad 1 [VLED] of D2 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(259.8001 mm, 130.6669 mm): Segment of D2 on Edge.Cuts
+    @(260.9051 mm, 131.2513 mm): Pad 2 [/Keys and LEDs/LED_D3] of D2 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(256.9113 mm, 134.1619 mm): Segment of D2 on Edge.Cuts
+    @(255.5716 mm, 132.0960 mm): Pad 3 [GND] of D2 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(256.9113 mm, 134.1619 mm): Segment of D2 on Edge.Cuts
+    @(255.8062 mm, 133.5776 mm): Pad 4 [/Keys and LEDs/LED_D2] of D2 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(251.9800 mm, 91.8984 mm): Segment of D13 on Edge.Cuts
+    @(252.9800 mm, 94.1484 mm): Pad 1 [VLED] of D13 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(251.9800 mm, 91.8984 mm): Segment of D13 on Edge.Cuts
+    @(252.9800 mm, 92.6484 mm): Pad 2 [/Keys and LEDs/LED_D6] of D13 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(248.5800 mm, 94.8984 mm): Segment of D13 on Edge.Cuts
+    @(247.5800 mm, 92.6484 mm): Pad 3 [GND] of D13 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(248.5800 mm, 94.8984 mm): Segment of D13 on Edge.Cuts
+    @(247.5800 mm, 94.1484 mm): Pad 4 [/Keys and LEDs/LED_D5] of D13 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(251.9800 mm, 110.9494 mm): Segment of D10 on Edge.Cuts
+    @(252.9800 mm, 113.1994 mm): Pad 1 [VLED] of D10 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(251.9800 mm, 110.9494 mm): Segment of D10 on Edge.Cuts
+    @(252.9800 mm, 111.6994 mm): Pad 2 [/Keys and LEDs/LED_D5] of D10 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(248.5800 mm, 113.9494 mm): Segment of D10 on Edge.Cuts
+    @(247.5800 mm, 111.6994 mm): Pad 3 [GND] of D10 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3000 mm)
+    Rule: board setup constraints edge; error (excluded)
+    @(248.5800 mm, 113.9494 mm): Segment of D10 on Edge.Cuts
+    @(247.5800 mm, 113.1994 mm): Pad 4 [/Keys and LEDs/LED_D4] of D10 on B.Cu
+[drill_out_of_range]: Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)
+    Rule: board setup constraints; error (excluded)
+    @(237.1000 mm, 71.0000 mm): PTH pad V [GND] of U3
+[drill_out_of_range]: Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)
+    Rule: board setup constraints; error (excluded)
+    @(237.1000 mm, 69.8000 mm): PTH pad V [GND] of U3
+[drill_out_of_range]: Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)
+    Rule: board setup constraints; error (excluded)
+    @(235.9000 mm, 71.0000 mm): PTH pad V [GND] of U3
+[drill_out_of_range]: Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)
+    Rule: board setup constraints; error (excluded)
+    @(235.9000 mm, 69.8000 mm): PTH pad V [GND] of U3
+[starved_thermal]: Thermal relief connection to zone incomplete (layer B.Cu; zone min spoke count 2; actual 1)
+    Local override; error (excluded)
+    @(371.0000 mm, 47.5000 mm): Zone [VLED] on B.Cu, priority 1
+    @(272.0310 mm, 110.8132 mm): Pad 1 [VLED] of D3 on B.Cu
+[starved_thermal]: Thermal relief connection to zone incomplete (layer B.Cu; zone min spoke count 2; actual 1)
+    Local override; error (excluded)
+    @(371.0000 mm, 47.5000 mm): Zone [VLED] on B.Cu, priority 1
+    @(310.1330 mm, 91.7622 mm): Pad 1 [VLED] of D20 on B.Cu
+[starved_thermal]: Thermal relief connection to zone incomplete (layer B.Cu; zone min spoke count 2; actual 1)
+    Local override; error (excluded)
+    @(371.0000 mm, 47.5000 mm): Zone [VLED] on B.Cu, priority 1
+    @(238.0200 mm, 118.7500 mm): Pad 1 [VLED] of R8 on B.Cu
+[starved_thermal]: Thermal relief connection to zone incomplete (layer B.Cu; zone min spoke count 2; actual 1)
+    Local override; error (excluded)
+    @(371.0000 mm, 47.5000 mm): Zone [VLED] on B.Cu, priority 1
+    @(252.9800 mm, 94.1484 mm): Pad 1 [VLED] of D13 on B.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error (excluded)
+    @(219.2320 mm, 66.1010 mm): Pad A1/B12 [GND] of J1 on B.Cu
+    @(220.0320 mm, 66.1010 mm): Pad A4/B9 [VBUS_USB] of J1 on B.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error (excluded)
+    @(220.0320 mm, 66.1010 mm): Pad A4/B9 [VBUS_USB] of J1 on B.Cu
+    @(220.6820 mm, 66.1010 mm): Pad B8 [unconnected-(J1-SBU2-PadB8)] of J1 on B.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error (excluded)
+    @(221.1820 mm, 66.1010 mm): Pad A5 [Net-(J1-CC1)] of J1 on B.Cu
+    @(220.6820 mm, 66.1010 mm): Pad B8 [unconnected-(J1-SBU2-PadB8)] of J1 on B.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error (excluded)
+    @(221.1820 mm, 66.1010 mm): Pad A5 [Net-(J1-CC1)] of J1 on B.Cu
+    @(221.6820 mm, 66.1010 mm): Pad B7 [USB_DN_IN] of J1 on B.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error (excluded)
+    @(222.1820 mm, 66.1010 mm): Pad A6 [USB_DP_IN] of J1 on B.Cu
+    @(222.6820 mm, 66.1010 mm): Pad A7 [USB_DN_IN] of J1 on B.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error (excluded)
+    @(222.1820 mm, 66.1010 mm): Pad A6 [USB_DP_IN] of J1 on B.Cu
+    @(221.6820 mm, 66.1010 mm): Pad B7 [USB_DN_IN] of J1 on B.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error (excluded)
+    @(222.6820 mm, 66.1010 mm): Pad A7 [USB_DN_IN] of J1 on B.Cu
+    @(223.1820 mm, 66.1010 mm): Pad B6 [USB_DP_IN] of J1 on B.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error (excluded)
+    @(223.6820 mm, 66.1010 mm): Pad A8 [unconnected-(J1-SBU1-PadA8)] of J1 on B.Cu
+    @(224.1820 mm, 66.1010 mm): Pad B5 [Net-(J1-CC2)] of J1 on B.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error (excluded)
+    @(223.6820 mm, 66.1010 mm): Pad A8 [unconnected-(J1-SBU1-PadA8)] of J1 on B.Cu
+    @(223.1820 mm, 66.1010 mm): Pad B6 [USB_DP_IN] of J1 on B.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error (excluded)
+    @(225.6320 mm, 66.1010 mm): Pad B1/A12 [GND] of J1 on B.Cu
+    @(224.8320 mm, 66.1010 mm): Pad B4/A9 [VBUS_USB] of J1 on B.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error (excluded)
+    @(224.8320 mm, 66.1010 mm): Pad B4/A9 [VBUS_USB] of J1 on B.Cu
+    @(224.1820 mm, 66.1010 mm): Pad B5 [Net-(J1-CC2)] of J1 on B.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning (excluded)
+    @(214.9320 mm, 120.7760 mm): Rectangle of SW23 on F.Silkscreen
+    @(219.8820 mm, 120.6260 mm): NPTH pad of SW23
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning (excluded)
+    @(214.9320 mm, 120.7760 mm): Rectangle of SW23 on F.Silkscreen
+    @(219.8820 mm, 113.6260 mm): NPTH pad of SW23
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+    - Footprint doesn't match copy in library
+
+** End of Report **

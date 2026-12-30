@@ -1,0 +1,166 @@
+# keybo: nRF52840 (Raytac MDBT50Q-1MV2) BLE split keyboard, 3x6 + 3 thumb keys per half.
+# Left half = central (talks to the computer over USB or BLE), right half = peripheral.
+# Written with Claude (AI-assisted), per the keybo AI policy.
+
+[keyboard]
+name = "keybo"
+product_name = "keybo"
+vendor_id = 0x4c4b
+product_id = 0x4643
+manufacturer = "Nianzu"
+chip = "nrf52840"
+
+# RMK's nRF52840 defaults turn both DC/DC converters OFF. keybo has the REG0 inductor (L1)
+# and runs in high-voltage mode, so turn both on and set VDD to 3.3 V.
+[chip.nrf52840]
+dcdc_reg0 = true
+dcdc_reg1 = true
+dcdc_reg0_voltage = "3V3"
+
+# Whole keyboard as one 4 x 12 grid: left half = columns 0-5, right half = columns 6-11.
+# Row 3 holds the three thumb keys on each half. [n] = gap of n key widths (for the Vial picture only).
+[layout]
+rows = 4
+cols = 12
+map = """
+(0,0) (0,1) (0,2) (0,3) (0,4) (0,5) [1] (0,6) (0,7) (0,8) (0,9) (0,10) (0,11)
+(1,0) (1,1) (1,2) (1,3) (1,4) (1,5) [1] (1,6) (1,7) (1,8) (1,9) (1,10) (1,11)
+(2,0) (2,1) (2,2) (2,3) (2,4) (2,5) [1] (2,6) (2,7) (2,8) (2,9) (2,10) (2,11)
+[3] (3,3) (3,4) (3,5) [1] (3,6) (3,7) (3,8)
+"""
+
+[keymap]
+layers = 4
+
+# Ported from the ESP32 keybo firmware (src/bin/main.rs). Columns read left to right across
+# the whole keyboard; the old right-half arrays ran outer->inner, so they are reversed here.
+# Thumbs, left: LCtrl (outer) Space MO(1) (inner)  |  right: MO(2) (inner) Enter LShift (outer)
+# No = key does nothing (the old HID_KEY_NONE).  _ = transparent (falls through to the layer below).
+
+[[keymap.layer]] # layer 0: base
+keys = """
+Escape Q      W      E      R      T          Y      U      I      O      P         No
+Tab    A      S      D      F      G          H      J      K      L      Semicolon Backspace
+No     Z      X      C      V      B          N      M      Comma  Dot    No        No
+                     LCtrl  Space  MO(1)      MO(2)  Enter  LShift
+"""
+
+[[keymap.layer]] # layer 1 (hold left inner thumb): numpad on the left, navigation on the right
+keys = """
+Escape No     Kc7    Kc8    Kc9    No         No     LAlt   Tab    No     No        No
+Tab    Kc0    Kc4    Kc5    Kc6    Enter      LGui   Left   Down   Up     Right     Backspace
+No     No     Kc1    Kc2    Kc3    Dot        No     Home   No     PrintScreen End   No
+                     LCtrl  Space  MO(1)      MO(2)  Enter  LShift
+"""
+
+[[keymap.layer]] # layer 2 (hold right inner thumb): symbols
+keys = """
+Escape          WM(Quote, LShift) WM(Minus, LShift) LeftBracket                   RightBracket                   WM(Kc6, LShift)      WM(Kc1, LShift)     WM(Comma, LShift) WM(Dot, LShift)   Equal              WM(Kc7, LShift)         No
+No              Slash             Minus             WM(LeftBracket, LShift)       WM(RightBracket, LShift)       WM(Kc8, LShift)      WM(Slash, LShift)   WM(Kc9, LShift)   WM(Kc0, LShift)   Quote              WM(Semicolon, LShift)   Backspace
+No              WM(Kc3, LShift)   WM(Kc4, LShift)   WM(Backslash, LShift)         WM(Grave, LShift)              Grave                WM(Equal, LShift)   WM(Kc5, LShift)   Backslash         WM(Kc2, LShift)    No                      No
+                                                    LCtrl                         Space                          MO(1)                MO(2)               Enter             LShift
+"""
+
+[[keymap.layer]] # layer 3 (hold BOTH inner thumbs): Bluetooth, USB, battery, lighting and bootloader
+# The @names are defined in [aliases] below.
+keys = """
+No  @bt_1       @bt_2         @bt_3           @battery_gauge  No      @leds           @brighter  No  No  No  Bootloader
+No  @bt_forget  @usb_or_ble   @relink_halves  No              No      @battery_saver  @dimmer    No  No  No  No
+No  @bt_next    @bt_previous  No              No              No      @led_test       No         No  No  No  No
+                              No              No              _       _               No         No
+"""
+
+# Names for keys in the keymap above, used as @name (no spaces). User0-User7 are RMK's
+# Bluetooth and split keys with 3 profiles; User8 is ours (src/led_task.rs).
+[aliases]
+bt_1 = "User0"             # Bluetooth profile 1: tap = switch, hold 5 s = pair a new computer into it
+bt_2 = "User1"
+bt_3 = "User2"
+bt_next = "User3"
+bt_previous = "User4"
+bt_forget = "User5"        # forget the computer on the current profile
+usb_or_ble = "User6"       # switch output between USB and Bluetooth
+relink_halves = "User7"    # hold 5 s: forget the other half and re-link
+battery_gauge = "User8"    # each half shows its battery level on its keys
+leds = "RgbTog"            # LEDs on/off
+brighter = "RgbVai"
+dimmer = "RgbVad"
+battery_saver = "BacklightToggle"   # base layer dark, keys light only on other layers
+led_test = "RgbModeRgbtest"         # check the LED order on the PCB; press again to leave
+
+[behavior.tri_layer] # layer 1 + layer 2 held together = layer 3
+upper = 1
+lower = 2
+adjust = 3
+
+# Event channel sizes: RMK's defaults plus one subscriber for each of our tasks
+# (src/led_task.rs, src/power_log.rs) that listens to the event.
+[event.keyboard]
+subs = 4
+[event.layer_change]
+subs = 2
+[event.sleep_state]
+subs = 2
+[event.action]             # lighting keys and the battery gauge key
+subs = 1
+[event.peripheral_connected]
+subs = 2
+[event.central_connected]
+subs = 2
+[event.battery_status]     # battery % for the low-battery wave and the gauge
+subs = 1
+[event.battery_adc]        # battery voltage for the power log
+subs = 2
+
+[ble]
+enabled = true
+
+[rmk]
+# Sleep after 60 s idle: the central drops to a slow link to the right half to save battery.
+split_central_sleep_timeout_seconds = 60
+
+[split]
+connection = "ble"
+# No ble_addr needed: on nRF52, RMK uses each chip's factory address and the halves
+# find each other by scanning the first time, then remember each other.
+
+[split.central] # left half
+rows = 4
+cols = 6
+row_offset = 0
+col_offset = 0
+battery_adc_pin = "vddh" # VSYS, which equals the battery voltage when running on battery
+
+[split.central.matrix]
+matrix_type = "direct_pin"
+direct_pin_low_active = true
+direct_pins = [
+  ["P1_15", "P1_14", "P1_13", "P1_12", "P1_11", "P1_10"],
+  ["P1_07", "P1_06", "P1_05", "P1_04", "P1_03", "P1_02"],
+  ["P1_01", "P0_13", "P0_14", "P0_15", "P0_16", "P0_17"],
+  ["_",     "_",     "_",     "P0_19", "P0_20", "P0_21"],
+]
+
+[[split.peripheral]] # right half
+rows = 4
+cols = 6
+row_offset = 0
+col_offset = 6
+battery_adc_pin = "vddh"
+
+[split.peripheral.matrix]
+matrix_type = "direct_pin"
+direct_pin_low_active = true
+direct_pins = [
+  ["P1_10", "P1_11", "P1_12", "P1_13", "P1_14", "P1_15"],
+  ["P1_02", "P1_03", "P1_04", "P1_05", "P1_06", "P1_07"],
+  ["P0_17", "P0_16", "P0_15", "P0_14", "P0_13", "P1_01"],
+  ["P0_21", "P0_20", "P0_19", "_",     "_",     "_"],
+]
+
+# TEMPORARY: RMK keeps the keymap in flash, so a changed keymap in this file is ignored until the
+# stored copy is reset. This build changes layer 3, so flash the left half once with this set to
+# true, then set it back to false (left at true, it rewrites the keymap on every boot and wipes
+# any Vial edits). Bluetooth pairings are kept.
+[storage]
+clear_layout = true

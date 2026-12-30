@@ -1,0 +1,502 @@
+diff -ruN a/rmk/Cargo.toml b/rmk/Cargo.toml
+--- a/rmk/Cargo.toml	2026-11-23 13:46:32.207777180 -0700
++++ b/rmk/Cargo.toml	2026-11-23 13:46:32.225801376 -0700
+@@ -52,7 +52,8 @@
+ _nrf_ble = [
+     "_ble",
+     "dep:embassy-nrf",
+-    "trouble-host?/security-p256-cortex-m4",
++    # keybo fork: trouble-host's pure-Rust p256 instead of `security-p256-cortex-m4` (C code,
++    # needs an ARM C compiler to build). Only used while pairing a computer.
+ ]
+ _usb_high_speed = []
+ adafruit_bl = ["_nrf_ble"]
+diff -ruN a/rmk/src/event/mod.rs b/rmk/src/event/mod.rs
+--- a/rmk/src/event/mod.rs	2026-11-23 13:46:32.213396930 -0700
++++ b/rmk/src/event/mod.rs	2026-11-23 13:46:32.228735431 -0700
+@@ -66,7 +66,10 @@
+ #[cfg(all(feature = "split", feature = "_ble"))]
+ pub use split::ClearPeerEvent;
+ #[cfg(feature = "split")]
+-pub use split::{CentralConnectedEvent, PeripheralBatteryEvent, PeripheralConnectedEvent};
++pub use split::{
++    CentralConnectedEvent, PeripheralBatteryEvent, PeripheralConnectedEvent, SPLIT_USER_DATA_LEN, SplitUserData,
++    SplitUserRxEvent, SplitUserTxEvent,
++};
+ pub use state::{LayerChangeEvent, LedIndicatorEvent, SleepStateEvent, WpmUpdateEvent};
+ 
+ /// Trait for event publishers
+diff -ruN a/rmk/src/event/split.rs b/rmk/src/event/split.rs
+--- a/rmk/src/event/split.rs	2026-11-23 13:46:32.213446190 -0700
++++ b/rmk/src/event/split.rs	2026-11-23 13:46:32.228782604 -0700
+@@ -32,6 +32,33 @@
+     pub state: BatteryStatusEvent,
+ }
+ 
++/// Payload size of [`SplitUserTxEvent`] / [`SplitUserRxEvent`]. Kept small so a
++/// message fits one BLE write even at the minimum 23-byte ATT MTU.
++pub const SPLIT_USER_DATA_LEN: usize = 16;
++
++/// Opaque application payload carried over the split link (keybo fork).
++/// Written with Claude (AI-assisted), per the keybo AI policy.
++pub type SplitUserData = [u8; SPLIT_USER_DATA_LEN];
++
++/// Send application data to the other half(s). On the central it goes to every
++/// connected peripheral; on a peripheral it goes to the central. Dropped while
++/// the link is down, so senders should resync on `PeripheralConnectedEvent` /
++/// `CentralConnectedEvent`.
++#[event(channel_size = 8, pubs = 2, subs = 4)]
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++#[cfg_attr(feature = "defmt", derive(defmt::Format))]
++pub struct SplitUserTxEvent(pub SplitUserData);
++
++/// Application data received from the other half. `id` is the peripheral id on
++/// the central, and 0 on a peripheral (data from the central).
++#[event(channel_size = 8, pubs = 4, subs = 2)]
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++#[cfg_attr(feature = "defmt", derive(defmt::Format))]
++pub struct SplitUserRxEvent {
++    pub id: u8,
++    pub data: SplitUserData,
++}
++
+ /// Clear BLE peer information event
+ #[cfg(feature = "_ble")]
+ #[event(channel_size = crate::CLEAR_PEER_EVENT_CHANNEL_SIZE, pubs = crate::CLEAR_PEER_EVENT_PUB_SIZE, subs = crate::CLEAR_PEER_EVENT_SUB_SIZE)]
+diff -ruN a/rmk/src/host/via/keycode_convert.rs b/rmk/src/host/via/keycode_convert.rs
+--- a/rmk/src/host/via/keycode_convert.rs	2026-11-23 13:46:32.215082577 -0700
++++ b/rmk/src/host/via/keycode_convert.rs	2026-11-23 13:46:32.227300046 -0700
+@@ -1,4 +1,4 @@
+-use rmk_types::action::{Action, KeyAction, KeyboardAction};
++use rmk_types::action::{Action, KeyAction, KeyboardAction, LightAction};
+ use rmk_types::keycode::{HidKeyCode, KeyCode, SpecialKey};
+ use rmk_types::modifier::ModifierCombination;
+ 
+@@ -91,6 +91,7 @@
+                 }
+             },
+             Action::User(id) => (id as u16 & 0x1F) | 0x7E00,
++            Action::Light(l) => light_to_via(l),
+             _ => {
+                 warn!("Action: {:?} in vial is not supported yet", a);
+                 0
+@@ -224,11 +225,13 @@
+             let id = via_keycode as u8 & 0x1F;
+             KeyAction::Single(Action::TriggerMacro(id))
+         }
+-        0x7800..=0x783F => {
+-            // TODO: backlight and rgb configuration
+-            warn!("Backlight and RGB configuration key not supported");
+-            KeyAction::No
+-        }
++        0x7800..=0x783F => match light_from_via(via_keycode) {
++            Some(l) => KeyAction::Single(Action::Light(l)),
++            None => {
++                warn!("Backlight/RGB keycode {:#x} not supported", via_keycode);
++                KeyAction::No
++            }
++        },
+         0x7C00 => KeyAction::Single(Action::KeyboardControl(KeyboardAction::Bootloader)),
+         0x7C01 => KeyAction::Single(Action::KeyboardControl(KeyboardAction::Reboot)),
+         0x7C03 => KeyAction::Single(Action::KeyboardControl(KeyboardAction::ClearEeprom)),
+@@ -295,6 +298,47 @@
+     }
+ }
+ 
++/// QMK / Vial (keycodes v6) backlight and RGB keycodes, so lighting keys show up in Vial and can be
++/// assigned from it (keybo fork). Written with Claude (AI-assisted), per the keybo AI policy.
++const LIGHT_VIA_KEYCODES: [(LightAction, u16); 28] = [
++    (LightAction::BacklightOn, 0x7800),
++    (LightAction::BacklightOff, 0x7801),
++    (LightAction::BacklightToggle, 0x7802),
++    (LightAction::BacklightDown, 0x7803),
++    (LightAction::BacklightUp, 0x7804),
++    (LightAction::BacklightStep, 0x7805),
++    (LightAction::BacklightToggleBreathing, 0x7806),
++    (LightAction::RgbTog, 0x7820),
++    (LightAction::RgbModeForward, 0x7821),
++    (LightAction::RgbModeReverse, 0x7822),
++    (LightAction::RgbHui, 0x7823),
++    (LightAction::RgbHud, 0x7824),
++    (LightAction::RgbSai, 0x7825),
++    (LightAction::RgbSad, 0x7826),
++    (LightAction::RgbVai, 0x7827),
++    (LightAction::RgbVad, 0x7828),
++    (LightAction::RgbSpi, 0x7829),
++    (LightAction::RgbSpd, 0x782A),
++    (LightAction::RgbModePlain, 0x782B),
++    (LightAction::RgbModeBreathe, 0x782C),
++    (LightAction::RgbModeRainbow, 0x782D),
++    (LightAction::RgbModeSwirl, 0x782E),
++    (LightAction::RgbModeSnake, 0x782F),
++    (LightAction::RgbModeKnight, 0x7830),
++    (LightAction::RgbModeXmas, 0x7831),
++    (LightAction::RgbModeGradient, 0x7832),
++    (LightAction::RgbModeRgbtest, 0x7833),
++    (LightAction::RgbModeTwinkle, 0x7834),
++];
++
++fn light_to_via(l: LightAction) -> u16 {
++    LIGHT_VIA_KEYCODES.iter().find(|(a, _)| *a == l).map(|(_, k)| *k).unwrap_or(0)
++}
++
++fn light_from_via(keycode: u16) -> Option<LightAction> {
++    LIGHT_VIA_KEYCODES.iter().find(|(_, k)| *k == keycode).map(|(a, _)| *a)
++}
++
+ #[cfg(test)]
+ mod test {
+     use rmk_types::keycode::HidKeyCode;
+diff -ruN a/rmk/src/split/ble/central.rs b/rmk/src/split/ble/central.rs
+--- a/rmk/src/split/ble/central.rs	2026-11-23 13:46:32.218902255 -0700
++++ b/rmk/src/split/ble/central.rs	2026-11-23 13:46:32.230477623 -0700
+@@ -233,6 +233,16 @@
+     }
+ }
+ 
++/// Awake connection parameters with a requested peripheral latency (keybo fork).
++#[cfg(not(feature = "subrating"))]
++fn awake_split_conn_params(max_latency: Option<u16>) -> RequestedConnParams {
++    let mut p = default_split_conn_params();
++    if let Some(l) = max_latency {
++        p.max_latency = l;
++    }
++    p
++}
++
+ /// Default connection parameters for the central <-> peripheral connection.
+ fn default_split_conn_params() -> RequestedConnParams {
+     RequestedConnParams {
+@@ -331,6 +341,15 @@
+         }
+     }
+ 
++    /// Awake subrating params with a requested peripheral latency (keybo fork).
++    pub(super) fn awake_split_subrating_params(handle: ConnHandle, max_latency: Option<u16>) -> LeSubrateRequestParams {
++        let mut p = default_split_subrating_params(handle);
++        if let Some(l) = max_latency {
++            p.max_latency = l;
++        }
++        p
++    }
++
+     pub(super) fn sleep_split_subrating_params(handle: ConnHandle) -> LeSubrateRequestParams {
+         let subrate = if crate::state::active_transport().is_some() {
+             SLEEP_HOST_CONN_SUBRATE
+@@ -538,16 +557,21 @@
+         report_activity();
+     }
+ 
+-    let mut sleeping_conn_param_applied = false;
++    // keybo fork: the awake parameters also follow `set_split_awake_latency`.
++    let mut latency_rx = crate::split::SPLIT_AWAKE_LATENCY.receiver();
++    let mut latency = crate::split::SPLIT_AWAKE_LATENCY.try_get().flatten();
++    // (sleeping, awake latency) of the parameters in force; the link starts on the defaults
++    let mut applied: (bool, Option<u16>) = (false, None);
+ 
+     loop {
+-        if sleeping != sleeping_conn_param_applied {
++        let wanted = (sleeping, if sleeping { None } else { latency });
++        if wanted != applied {
+             #[cfg(not(feature = "subrating"))]
+             let sent = {
+                 let params = if sleeping {
+                     sleep_split_conn_params()
+                 } else {
+-                    default_split_conn_params()
++                    awake_split_conn_params(latency)
+                 };
+                 update_conn_params(stack, conn, &params).await
+             };
+@@ -557,16 +581,25 @@
+                 let params = if sleeping {
+                     subrating::sleep_split_subrating_params(conn.handle())
+                 } else {
+-                    subrating::default_split_subrating_params(conn.handle())
++                    subrating::awake_split_subrating_params(conn.handle(), latency)
+                 };
+                 subrating::update_subrate_factor(stack, params).await
+             };
+ 
+             if sent {
+-                sleeping_conn_param_applied = sleeping;
++                applied = wanted;
+             }
+         }
+ 
+-        sleeping = sleep_events.next_event().await.0;
++        let latency_changed = async {
++            match latency_rx.as_mut() {
++                Some(rx) => rx.changed().await,
++                None => core::future::pending().await,
++            }
++        };
++        match select(sleep_events.next_event(), latency_changed).await {
++            Either::First(e) => sleeping = e.0,
++            Either::Second(l) => latency = l,
++        }
+     }
+ }
+diff -ruN a/rmk/src/split/driver.rs b/rmk/src/split/driver.rs
+--- a/rmk/src/split/driver.rs	2026-11-23 13:46:32.219173460 -0700
++++ b/rmk/src/split/driver.rs	2026-11-23 13:46:32.230227454 -0700
+@@ -208,6 +208,8 @@
+         #[cfg(feature = "display")]
+         let mut modifier_sub = crate::event::ModifierEvent::subscriber();
+         let mut sleep_sub = crate::event::SleepStateEvent::subscriber();
++        // keybo fork: application data for the peripheral
++        let mut user_sub = crate::event::SplitUserTxEvent::subscriber();
+ 
+         // Send the current state once on startup so the peripheral matches us
+         // even when no transition has happened since the central booted.
+@@ -248,6 +250,7 @@
+                         SplitMessage::ClearPeer
+                     },
+                     e = sleep_sub.next_event().fuse() => SplitMessage::SleepState(e.0),
++                    e = user_sub.next_event().fuse() => SplitMessage::User(e.0),
+                     with_feature("display"): e = wpm_sub.next_event().fuse() => SplitMessage::Wpm(e.0),
+                     with_feature("display"): e = modifier_sub.next_event().fuse() => SplitMessage::Modifier(e.modifier.into_bits()),
+                 }
+@@ -308,6 +311,8 @@
+             },
+             // Non-key events are drop-on-full to keep the split read loop responsive.
+             SplitMessage::Pointing(e) => publish_event(e),
++            // keybo fork: application data from the peripheral
++            SplitMessage::User(data) => publish_event(crate::event::SplitUserRxEvent { id: self.id as u8, data }),
+             #[cfg(feature = "_ble")]
+             SplitMessage::BatteryStatus(state) => set_peripheral_battery(self.id, state.0),
+             #[cfg(feature = "dfu_split")]
+diff -ruN a/rmk/src/split/mod.rs b/rmk/src/split/mod.rs
+--- a/rmk/src/split/mod.rs	2026-11-23 13:46:32.219233158 -0700
++++ b/rmk/src/split/mod.rs	2026-11-23 13:46:32.230261701 -0700
+@@ -19,6 +19,24 @@
+ #[cfg(not(feature = "_ble"))]
+ pub mod serial;
+ 
++/// Requested peripheral latency for the BLE split link while awake, `None` = RMK's default
++/// (keybo fork). Read by each link's parameter task.
++pub(crate) static SPLIT_AWAKE_LATENCY: embassy_sync::watch::Watch<crate::RawMutex, Option<u16>, 4> =
++    embassy_sync::watch::Watch::new_with(None);
++
++/// Ask for a lower peripheral latency on the BLE split link(s) while the keyboard is awake,
++/// so messages from the central (layer changes, lighting) reach the peripheral within
++/// `max_latency + 1` connection events instead of the default 31 (~232 ms at 7.5 ms).
++/// Costs peripheral current (RMK measured 38 uA at 30, 72 uA at 10), so request it only
++/// while the user is active and pass `None` when idle. Sleep parameters still apply while
++/// the central sleeps. Only the central's call has an effect (keybo fork).
++/// Written with Claude (AI-assisted), per the keybo AI policy.
++pub fn set_split_awake_latency(max_latency: Option<u16>) {
++    if SPLIT_AWAKE_LATENCY.try_get().flatten() != max_latency {
++        SPLIT_AWAKE_LATENCY.sender().send(max_latency);
++    }
++}
++
+ /// Maximum size of a split message
+ pub const SPLIT_MESSAGE_MAX_SIZE: usize = SplitMessage::POSTCARD_MAX_SIZE + 4;
+ 
+@@ -101,6 +119,10 @@
+     /// Peripheral → Central: confirm mark_updated succeeded, about to reset.
+     #[cfg(feature = "dfu_split")]
+     FirmwareUpdateConfirm,
++    /// Opaque application data, either direction (keybo fork: lighting sync).
++    /// Published as `SplitUserRxEvent` on the receiving half; sent from `SplitUserTxEvent`.
++    /// Written with Claude (AI-assisted), per the keybo AI policy.
++    User(crate::event::SplitUserData),
+ }
+ 
+ // -----------------------------------------------------------------------
+diff -ruN a/rmk/src/split/peripheral.rs b/rmk/src/split/peripheral.rs
+--- a/rmk/src/split/peripheral.rs	2026-11-23 13:46:32.219294715 -0700
++++ b/rmk/src/split/peripheral.rs	2026-11-23 13:46:32.230551002 -0700
+@@ -103,6 +103,8 @@
+         let mut pointing_sub = PointingEvent::subscriber();
+         #[cfg(feature = "_ble")]
+         let mut battery_sub = BatteryStatusEvent::subscriber();
++        // keybo fork: application data for the central
++        let mut user_sub = crate::event::SplitUserTxEvent::subscriber();
+ 
+         loop {
+             let read_message_to_send = async {
+@@ -115,6 +117,7 @@
+                         }.into())
+                     },
+                     e = pointing_sub.next_message_pure().fuse() => SplitMessage::Pointing(e),
++                    e = user_sub.next_message_pure().fuse() => SplitMessage::User(e.0),
+                     with_feature("_ble"): e = battery_sub.next_event().fuse() => SplitMessage::BatteryStatus(e),
+                 }
+             };
+@@ -165,6 +168,10 @@
+                         SplitMessage::SleepState(sleeping) => {
+                             publish_event(SleepStateEvent::new(sleeping));
+                         }
++                        // keybo fork: application data from the central
++                        SplitMessage::User(data) => {
++                            publish_event(crate::event::SplitUserRxEvent { id: 0, data });
++                        }
+                         // --- dfu_split: firmware update handlers ---
+                         #[cfg(feature = "dfu_split")]
+                         SplitMessage::FirmwareHashQuery => {
+diff -ruN a/rmk/src/storage/mod.rs b/rmk/src/storage/mod.rs
+--- a/rmk/src/storage/mod.rs	2026-11-23 13:46:32.219812087 -0700
++++ b/rmk/src/storage/mod.rs	2026-11-23 13:46:32.230161345 -0700
+@@ -43,6 +43,37 @@
+ #[cfg(feature = "_ble")]
+ static ACTIVE_BLE_PROFILE_RESPONSE: Signal<crate::RawMutex, Option<u8>> = Signal::new();
+ 
++/// Size of one user data record, see [`read_user_data`] (keybo fork).
++pub const USER_DATA_LEN: usize = 32;
++/// Number of user data slots, see [`read_user_data`] (keybo fork).
++pub const USER_DATA_SLOTS: u8 = 16;
++static USER_DATA_RESPONSE: Signal<crate::RawMutex, Option<[u8; USER_DATA_LEN]>> = Signal::new();
++/// One read at a time, so each caller gets its own reply from `USER_DATA_RESPONSE`.
++static USER_DATA_READ_LOCK: embassy_sync::mutex::Mutex<crate::RawMutex, ()> = embassy_sync::mutex::Mutex::new(());
++
++/// Read an application record saved with [`write_user_data`]. Returns `None` when the
++/// slot was never written (or storage was reset). Must be called after the storage task
++/// has started, i.e. from a processor or task, not during init. Safe to call from
++/// several tasks. keybo fork. Written with Claude (AI-assisted), per the keybo AI policy.
++pub async fn read_user_data(slot: u8) -> Option<[u8; USER_DATA_LEN]> {
++    if slot >= USER_DATA_SLOTS {
++        return None;
++    }
++    let _one_reader = USER_DATA_READ_LOCK.lock().await;
++    USER_DATA_RESPONSE.reset();
++    FLASH_CHANNEL.send(FlashOperationMessage::ReadUserData(slot)).await;
++    USER_DATA_RESPONSE.wait().await
++}
++
++/// Queue an application record for saving in RMK's storage. Each write wears flash, so
++/// callers should debounce (e.g. save a few seconds after the last change).
++/// keybo fork.
++pub async fn write_user_data(slot: u8, data: [u8; USER_DATA_LEN]) {
++    if slot < USER_DATA_SLOTS {
++        FLASH_CHANNEL.send(FlashOperationMessage::UserData(slot, data)).await;
++    }
++}
++
+ #[cfg(feature = "_ble")]
+ async fn request_read<T: Send>(msg: FlashOperationMessage, response: &Signal<crate::RawMutex, T>) -> T {
+     response.reset();
+@@ -168,6 +199,10 @@
+     #[cfg(feature = "_ble")]
+     // Read the persisted active BLE profile number; storage task replies via `ACTIVE_BLE_PROFILE_RESPONSE`.
+     ReadActiveBleProfile,
++    // keybo fork: save an application record
++    UserData(u8, [u8; USER_DATA_LEN]),
++    // keybo fork: read an application record; storage task replies via `USER_DATA_RESPONSE`.
++    ReadUserData(u8),
+ }
+ 
+ #[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+@@ -202,6 +237,8 @@
+     ActiveBleProfile,
+     #[cfg(feature = "_ble")]
+     BondInfo(u8),
++    /// keybo fork: application record slot (appended last so older keys keep their tags)
++    UserData(u8),
+ }
+ 
+ impl StorageKey {
+@@ -283,6 +320,8 @@
+     BondInfo(ProfileInfo),
+     #[cfg(feature = "_ble")]
+     ActiveBleProfile(u8),
++    /// keybo fork: application record
++    UserData([u8; USER_DATA_LEN]),
+ }
+ 
+ impl<'a> PostcardValue<'a> for StorageData {}
+@@ -753,6 +792,18 @@
+                     self.store_data(StorageKey::ConnectionType, &StorageData::ConnectionType(ty))
+                         .await
+                 }
++                FlashOperationMessage::ReadUserData(slot) => {
++                    let resp = match self.fetch_data(StorageKey::UserData(slot)).await {
++                        Some(StorageData::UserData(v)) => Some(v),
++                        _ => None,
++                    };
++                    USER_DATA_RESPONSE.signal(resp);
++                    continue;
++                }
++                FlashOperationMessage::UserData(slot, data) => {
++                    self.store_data(StorageKey::UserData(slot), &StorageData::UserData(data))
++                        .await
++                }
+                 #[cfg(all(feature = "_ble", feature = "split"))]
+                 FlashOperationMessage::PeerAddress(peer) => {
+                     self.store_data(StorageKey::peer_address(peer.peer_id), &StorageData::PeerAddress(peer))
+diff -ruN a/rmk-macro/src/codegen/orchestrator.rs b/rmk-macro/src/codegen/orchestrator.rs
+--- a/rmk-macro/src/codegen/orchestrator.rs	2026-11-23 13:46:32.245846969 -0700
++++ b/rmk-macro/src/codegen/orchestrator.rs	2026-11-23 13:46:32.253721735 -0700
+@@ -454,12 +454,13 @@
+             // Set all keyboard config
+             #rmk_config
+ 
+-            // Initialize the registered processors
+-            #registered_processor_initializers
+-
+             // Initialize the storage and keymap, as `storage` and `keymap`
+             #keymap_and_storage
+ 
++            // Initialize the registered processors. This comes after the keymap so a
++            // `#[register_processor]` body can borrow `&keymap` (keybo fork).
++            #registered_processor_initializers
++
+             // Initialize the matrix + keyboard, as `matrix` and `keyboard`
+             #matrix_and_keyboard
+ 
+diff -ruN a/rmk-macro/src/codegen/registered_processor.rs b/rmk-macro/src/codegen/registered_processor.rs
+--- a/rmk-macro/src/codegen/registered_processor.rs	2026-11-23 13:46:32.246109625 -0700
++++ b/rmk-macro/src/codegen/registered_processor.rs	2026-11-23 13:46:32.253650675 -0700
+@@ -40,31 +40,40 @@
+             };
+ 
+             let (custom_init, custom_exec) = expand_custom_processor(item_fn);
+-            let mut mode: Option<bool> = None; // Some(true) = event, Some(false) = poll
++            // Modes: `event` (Processor::process_loop), `poll` (PollingProcessor::polling_loop),
++            // `run` (any Runnable, e.g. one driving its own select/deadline loop; keybo fork).
++            // Written with Claude (AI-assisted), per the keybo AI policy.
++            let mut mode: Option<&'static str> = None;
+ 
+             attr.parse_nested_meta(|meta| {
+-                let is_event = meta.path.is_ident("event");
+-                let is_poll = meta.path.is_ident("poll");
+-
+-                if !is_event && !is_poll {
+-                    return Err(meta.error("expected `event` or `poll`"));
+-                }
++                let m = if meta.path.is_ident("event") {
++                    "event"
++                } else if meta.path.is_ident("poll") {
++                    "poll"
++                } else if meta.path.is_ident("run") {
++                    "run"
++                } else {
++                    return Err(meta.error("expected `event`, `poll` or `run`"));
++                };
+                 if mode.is_some() {
+                     return Err(meta.error("cannot specify multiple modes"));
+                 }
+-                mode = Some(is_event);
++                mode = Some(m);
+                 Ok(())
+             })
+             .unwrap_or_else(|e| panic!("#[register_processor] {e}"));
+ 
+             let executor = match mode {
+-                Some(true) => quote! {
++                Some("event") => quote! {
+                     async { use ::rmk::processor::Processor; #custom_exec.process_loop().await }
+                 },
+-                Some(false) => quote! {
++                Some("poll") => quote! {
+                     async { use ::rmk::processor::PollingProcessor; #custom_exec.polling_loop().await }
+                 },
+-                None => panic!("#[register_processor] requires `event` or `poll` argument"),
++                Some(_) => quote! {
++                    async { use ::rmk::core_traits::Runnable; #custom_exec.run().await }
++                },
++                None => panic!("#[register_processor] requires `event`, `poll` or `run` argument"),
+             };
+ 
+             initializers.extend(custom_init);

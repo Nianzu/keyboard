@@ -1,0 +1,3 @@
+# Open these one at a time (same browser, wait for each to load).
+# They ADD to your current cart, so each link appends.
+

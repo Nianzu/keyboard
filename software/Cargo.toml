@@ -1,0 +1,96 @@
+# AI GENERATED
+[package]
+name = "keybo-rmk"
+version = "0.1.0"
+authors = ["Nianzu"]
+description = "Keyboard firmware written in Rust"
+repository = "https://github.com/rmk-rs/rmk"
+readme = "README.md"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+rmk = { version = "0.9", default-features = false, features = [
+    "nrf52840_ble",
+    "split",
+    "async_matrix",
+    "adafruit_bl", # Bootloader key reboots into the UF2 bootloader
+    "subrating",   # slower link between the halves while idle, to save battery
+    # RMK's default features, without `defmt` (it can't be combined with `usb_log`)
+    "storage",
+    "vial",
+    "host_lock",
+    "watchdog",    # resets a half that hangs (a panic included) after 10 s
+] }
+# `defmt` here only because RMK's generated `main` unwraps their errors with `defmt::unwrap!`
+nrf-sdc = { version = "0.4.0", features = ["defmt", "peripheral", "central", "nrf52840"] }
+nrf-mpsl = { version = "0.4.0", features = ["defmt", "critical-section-impl", "nrf52840"] }
+bt-hci = "0.10"
+
+cortex-m = "0.7.7"
+cortex-m-rt = "0.7.5"
+embassy-time = { version = "0.5", features = ["tick-hz-32_768"] }
+embassy-nrf = { version = "0.11", features = [
+    "nrf52840",
+    "time-driver-rtc1",
+    "gpiote",
+    "unstable-pac",
+    "nfc-pins-as-gpio",
+    "time",
+] }
+embassy-executor = { version = "0.10", features = ["platform-cortex-m", "executor-thread"] }
+embassy-futures = "0.1"
+embassy-sync = "0.8"
+log = { version = "0.4", features = ["max_level_info", "release_max_level_info"] }
+keybo-lighting = { path = "lighting", features = ["rmk"] }
+# RMK's generated `main` uses these. With no probe attached nothing is printed: a panic
+# halts the half and RMK's watchdog resets it.
+defmt = "1"
+defmt-rtt = "1"
+panic-probe = "1"
+static_cell = "2"
+
+[build-dependencies]
+lzma-rs = "0.3"   # Vial wants the layout xz-compressed; pure Rust, no C library
+json = "0.12"
+const-gen = "1.6"
+keybo-lighting = { path = "lighting", features = ["build"] }
+
+[lib]
+path = "src/lib.rs"
+test = false
+bench = false
+
+[[bin]]
+name = "central"
+path = "src/central.rs"
+
+[[bin]]
+name = "peripheral"
+path = "src/peripheral.rs"
+
+[profile.dev]
+codegen-units = 1
+debug = true
+opt-level = 1
+overflow-checks = true
+lto = false
+panic = 'unwind'
+
+[profile.release]
+codegen-units = 1
+debug = true
+opt-level = "z"
+overflow-checks = false
+lto = "fat"
+
+# Patched crates, see vendor/README.md: RMK with small additive hooks, and Nordic's Bluetooth
+# stack bindings stored instead of generated (so building needs no libclang)
+[patch.crates-io]
+rmk = { path = "vendor/rmk" }
+rmk-config = { path = "vendor/rmk-config" }
+rmk-macro = { path = "vendor/rmk-macro" }
+
+[workspace]
+members = [".", "lighting"]
+exclude = ["vendor"]

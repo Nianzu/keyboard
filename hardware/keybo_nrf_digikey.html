@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DigiKey Cart Loader</title>
+<style>
+:root{--bg:#f7f7f5;--fg:#1d1d1b;--mut:#6b6b66;--line:#ddd9d2;--card:#fff;--acc:#cc0000;--warn:#a15c00;--ok:#2f7d32}
+@media (prefers-color-scheme: dark){:root{--bg:#161615;--fg:#eceae6;--mut:#9a978f;--line:#33322f;--card:#1f1f1d;--acc:#ff4d4d;--warn:#e0a040;--ok:#6cc070}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1100px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:20px;margin:0 0 4px}.sub{color:var(--mut);margin:0 0 20px}
+.bar{display:flex;flex-wrap:wrap;gap:16px;align-items:end;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:16px}
+label{display:flex;flex-direction:column;font-size:12px;color:var(--mut);gap:4px}
+input[type=number],input[type=text]{background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:6px 8px;font:inherit;width:90px}
+input.cref{width:100%}
+button{font:inherit;border:0;border-radius:8px;padding:9px 16px;cursor:pointer}
+.primary{background:var(--acc);color:#fff;font-weight:600}.ghost{background:transparent;border:1px solid var(--line);color:var(--fg)}
+.spacer{flex:1}
+.wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:760px}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:12px;color:var(--mut);font-weight:600;position:sticky;top:0;background:var(--card)}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+.pn{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
+.tag{font-size:11px;padding:1px 6px;border-radius:4px;border:1px solid var(--warn);color:var(--warn);margin-left:6px}
+tr.off td{opacity:.4}
+.note{color:var(--mut);font-size:13px;margin-top:14px}
+.missing{margin-top:20px;border:1px solid var(--warn);border-radius:10px;padding:12px 16px}
+.missing h2{font-size:14px;margin:0 0 6px;color:var(--warn)}
+#status{color:var(--ok);font-size:13px}
+</style></head><body><main>
+<h1>DigiKey Cart Loader</h1>
+<p class="sub">keybo_nrf x5 &middot; 0 line items</p>
+
+<div class="bar">
+  <label>Boards<input type="number" id="boards" min="1" value="5"></label>
+  <label>Spare %<input type="number" id="spare" min="0" value="10.0"></label>
+  <label>Min qty R/C/L<input type="number" id="minp" min="0" value="10"></label>
+  <label><span><input type="checkbox" id="newcart"> Start a new cart</span></label>
+  <div class="spacer"></div>
+  <span id="status"></span>
+  <button class="ghost" id="copy">Copy as text</button>
+  <button class="primary" id="send">Send to DigiKey cart</button>
+</div>
+
+<div class="wrap"><table>
+<thead><tr><th></th><th>DigiKey / MPN</th><th>Value</th><th>Footprint</th><th class="num">Per board</th><th class="num">Order qty</th><th>Customer ref</th></tr></thead>
+<tbody id="rows"></tbody></table></div>
+
+<p class="note">"Send" opens DigiKey in a new tab and POSTs every checked DigiKey part number to its FastAdd page. Lines tagged MPN aren't DigiKey part numbers, so they're unchecked by default &mdash; upload the companion CSV on the cart page to have DigiKey match those. Check stock and price breaks in the cart before checkout; bumping a passive to the next break (often 10 or 100) is frequently cheaper.</p>
+<div class='missing'><h2>59 parts have no DigiKey or MPN field</h2><ul style='margin:0;padding-left:18px'><li><b>C1</b> &mdash; 10uF <span style='color:var(--mut)'>C_0603_1608Metric</span></li><li><b>C2,C36</b> &mdash; 1µF <span style='color:var(--mut)'>C_0402_1005Metric</span></li><li><b>C3</b> &mdash; 22uF <span style='color:var(--mut)'>C_0805_2012Metric</span></li><li><b>C4</b> &mdash; 10uF <span style='color:var(--mut)'>C_0805_2012Metric</span></li><li><b>C5,C7,C8</b> &mdash; 4.7µF <span style='color:var(--mut)'>C_0603_1608Metric</span></li><li><b>C6,C14-C35</b> &mdash; 100nF <span style='color:var(--mut)'>C_0402_1005Metric</span></li><li><b>C9,C10</b> &mdash; 12pF <span style='color:var(--mut)'>C_0402_1005Metric</span></li><li><b>C11,C12</b> &mdash; 22uF <span style='color:var(--mut)'>C_0603_1608Metric</span></li><li><b>C13</b> &mdash; 10µF <span style='color:var(--mut)'>C_0603_1608Metric</span></li><li><b>D1-D21</b> &mdash; SK6812MINI-E <span style='color:var(--mut)'>LED_SK6812MINI</span></li><li><b>D22</b> &mdash; PESD5V0S1BL <span style='color:var(--mut)'>D_SOD-882</span></li><li><b>D23</b> &mdash; red <span style='color:var(--mut)'>LED_0603_1608Metric</span></li><li><b>D24</b> &mdash; green <span style='color:var(--mut)'>LED_0603_1608Metric</span></li><li><b>F1</b> &mdash; 500mA <span style='color:var(--mut)'>Fuse_0805_2012Metric</span></li><li><b>J1</b> &mdash; USB4110-GF-A <span style='color:var(--mut)'>GCT_USB4110GFA</span></li><li><b>J2</b> &mdash; Battery <span style='color:var(--mut)'>JST_PH_S2B-PH-SM4-TB_1x02-1MP_P2.00mm_Horizontal</span></li><li><b>J6</b> &mdash; Magnetic link <span style='color:var(--mut)'>PinHeader_1x04_P2.54mm_Vertical</span></li><li><b>L1</b> &mdash; 10µH <span style='color:var(--mut)'>L_Murata_LQH2MCNxxxx02_2.0x1.6mm</span></li><li><b>L3</b> &mdash; 0.47uH <span style='color:var(--mut)'>INDC2016X120N</span></li><li><b>R1,R2</b> &mdash; 5.1k <span style='color:var(--mut)'>R_0402_1005Metric</span></li><li><b>R3</b> &mdash; 3.09k <span style='color:var(--mut)'>R_0402_1005Metric</span></li><li><b>R4</b> &mdash; 5.76k <span style='color:var(--mut)'>R_0402_1005Metric</span></li><li><b>R5</b> &mdash; 10k <span style='color:var(--mut)'>R_0402_1005Metric</span></li><li><b>R6</b> &mdash; 2.2k <span style='color:var(--mut)'>R_0402_1005Metric</span></li><li><b>R7</b> &mdash; 1k <span style='color:var(--mut)'>R_0402_1005Metric</span></li><li><b>R8</b> &mdash; 634k <span style='color:var(--mut)'>R_0402_1005Metric</span></li><li><b>R9</b> &mdash; 33 <span style='color:var(--mut)'>R_0402_1005Metric</span></li><li><b>R10</b> &mdash; 91k <span style='color:var(--mut)'>R_0402_1005Metric</span></li><li><b>R11,R12</b> &mdash; 100k <span style='color:var(--mut)'>R_0402_1005Metric</span></li><li><b>SW1</b> &mdash; R0C0 <span style='color:var(--mut)'>Hotswap_Choc_V1V2</span></li><li><b>SW2</b> &mdash; R0C1 <span style='color:var(--mut)'>Hotswap_Choc_V1V2</span></li><li><b>SW3</b> &mdash; R0C2 <span style='color:var(--mut)'>Hotswap_Choc_V1V2</span></li><li><b>SW4</b> &mdash; R0C3 <span style='color:var(--mut)'>Hotswap_Choc_V1V2</span></li><li><b>SW5</b> &mdash; R0C4 <span style='color:var(--mut)'>Hotswap_Choc_V1V2</span></li><li><b>SW6</b> &mdash; R0C5 <span style='color:var(--mut)'>Hotswap_Choc_V1V2</span></li><li><b>SW7</b> &mdash; R1C0 <span style='color:var(--mut)'>Hotswap_Choc_V1V2</span></li><li><b>SW8</b> &mdash; R1C1 <span style='color:var(--mut)'>Hotswap_Choc_V1V2</span></li><li><b>SW9</b> &mdash; R1C2 <span style='color:var(--mut)'>Hotswap_Choc_V1V2</span></li><li><b>SW10</b> &mdash; R1C3 <span style='color:var(--mut)'>Hotswap_Choc_V1V2</span></li><li><b>SW11</b> &mdash; R1C4 <span style='color:var(--mut)'>Hotswap_Choc_V1V2</span></li><li><b>SW12</b> &mdash; R1C5 <span style='color:var(--mut)'>Hotswap_Choc_V1V2</span></li><li><b>SW13</b> &mdash; R2C0 <span style='color:var(--mut)'>Hotswap_Choc_V1V2</span></li><li><b>SW14</b> &mdash; R2C1 <span style='color:var(--mut)'>Hotswap_Choc_V1V2</span></li><li><b>SW15</b> &mdash; R2C2 <span style='color:var(--mut)'>Hotswap_Choc_V1V2</span></li><li><b>SW16</b> &mdash; R2C3 <span style='color:var(--mut)'>Hotswap_Choc_V1V2</span></li><li><b>SW17</b> &mdash; R2C4 <span style='color:var(--mut)'>Hotswap_Choc_V1V2</span></li><li><b>SW18</b> &mdash; R2C5 <span style='color:var(--mut)'>Hotswap_Choc_V1V2</span></li><li><b>SW19</b> &mdash; T0 <span style='color:var(--mut)'>Hotswap_Choc_V1V2</span></li><li><b>SW20</b> &mdash; T1 <span style='color:var(--mut)'>Hotswap_Choc_V1V2</span></li><li><b>SW21</b> &mdash; T2 <span style='color:var(--mut)'>Hotswap_Choc_V1V2</span></li><li><b>SW23</b> &mdash; RESET <span style='color:var(--mut)'>MJTP1117</span></li><li><b>SW24</b> &mdash; SLW-864574-5A-RA-N-D <span style='color:var(--mut)'>SW_SLW-864574-5A-RA-N-D</span></li><li><b>U1</b> &mdash; USBLC6-2SC6 <span style='color:var(--mut)'>SOT-23-6</span></li><li><b>U2</b> &mdash; TPS63802DLAR <span style='color:var(--mut)'>VREG_TPS63802DLAR</span></li><li><b>U3</b> &mdash; BQ24232RGTR <span style='color:var(--mut)'>RGT0016C</span></li><li><b>U4</b> &mdash; MDBT50Q-1MV2 <span style='color:var(--mut)'>Raytac_MDBT50Q</span></li><li><b>U6</b> &mdash; SN74LV1T125DBVR <span style='color:var(--mut)'>SOT-23-5</span></li><li><b>U7</b> &mdash; LM66100DCK <span style='color:var(--mut)'>SOT-363_SC-70-6</span></li><li><b>Y1</b> &mdash; 32.768kHz <span style='color:var(--mut)'>Crystal_SMD_3215-2Pin_3.2x1.5mm</span></li></ul></div>
+</main>
+<script>
+const LINES = [];
+const FASTADD = "https://www.digikey.com/classic/ordering/fastadd.aspx";
+const $ = id => document.getElementById(id);
+const tbody = $("rows");
+function qtyFor(l){
+  const b = +$("boards").value || 1, s = +$("spare").value || 0, m = +$("minp").value || 0;
+  let q = Math.ceil(l.per_board * b * (1 + s/100));
+  if (l.passive) q = Math.max(q, m);
+  return q;
+}
+function render(){
+  tbody.innerHTML = "";
+  LINES.forEach((l,i) => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td><input type="checkbox" data-i="${i}" class="chk" ${l.kind==="dk"?"checked":""}></td>
+      <td class="pn"></td><td></td><td></td><td class="num">${l.per_board}</td>
+      <td class="num"><input type="number" min="0" class="qty" data-i="${i}"></td>
+      <td><input type="text" class="cref" data-i="${i}"></td>`;
+    tr.children[1].textContent = l.pn;
+    if (l.kind !== "dk") { const t=document.createElement("span"); t.className="tag"; t.textContent="MPN"; tr.children[1].appendChild(t); }
+    tr.children[2].textContent = l.value; tr.children[3].textContent = l.footprint;
+    tr.querySelector(".qty").value = l.manual ?? qtyFor(l);
+    tr.querySelector(".cref").value = l.cref;
+    if (l.kind!=="dk") tr.classList.add("off");
+    tbody.appendChild(tr);
+  });
+}
+tbody.addEventListener("input", e => {
+  const i = e.target.dataset.i; if (i===undefined) return;
+  if (e.target.classList.contains("qty")) LINES[i].manual = +e.target.value;
+  if (e.target.classList.contains("cref")) LINES[i].cref = e.target.value;
+  if (e.target.classList.contains("chk")) e.target.closest("tr").classList.toggle("off", !e.target.checked);
+});
+["boards","spare","minp"].forEach(id => $(id).addEventListener("input", () => {
+  LINES.forEach(l => delete l.manual); const keep=[...document.querySelectorAll(".chk")].map(c=>c.checked);
+  render(); document.querySelectorAll(".chk").forEach((c,i)=>{c.checked=keep[i]; c.closest("tr").classList.toggle("off",!keep[i]);});
+}));
+function selected(){
+  return [...document.querySelectorAll(".chk")].filter(c=>c.checked).map(c=>{
+    const i=+c.dataset.i, tr=c.closest("tr");
+    return {pn:LINES[i].pn, qty:+tr.querySelector(".qty").value, cref:tr.querySelector(".cref").value, kind:LINES[i].kind};
+  }).filter(x=>x.qty>0);
+}
+$("send").onclick = () => {
+  const sel = selected();
+  if (!sel.length) { $("status").textContent = "Nothing selected."; return; }
+  const f = document.createElement("form");
+  f.method = "post"; f.target = "_blank";
+  f.action = FASTADD + ($("newcart").checked ? "?newcart=true" : "");
+  sel.forEach((p,k) => {
+    for (const [n,v] of [["part",p.pn],["qty",p.qty],["cref",p.cref]]) {
+      const inp = document.createElement("input"); inp.type="hidden"; inp.name=n+(k+1); inp.value=v; f.appendChild(inp);
+    }
+  });
+  document.body.appendChild(f); f.submit(); f.remove();
+  $("status").textContent = `Sent ${sel.length} lines.`;
+};
+$("copy").onclick = async () => {
+  const txt = selected().map(p => `${p.qty},${p.pn},${p.cref}`).join("\n");
+  try { await navigator.clipboard.writeText(txt); $("status").textContent = "Copied (qty,part,ref)."; }
+  catch { prompt("Copy this:", txt); }
+};
+render();
+</script></body></html>

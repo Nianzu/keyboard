@@ -1,0 +1,98 @@
+# AI GENERATED
+
+# ---- starting values of the runtime settings (lighting keys on layer 3)
+enabled = true             # RgbTog switches the key colours off; battery animations still show
+brightness_percent = 40    # RgbVai / RgbVad, in steps of 10
+battery_saver = false      # BacklightToggle: base layer dark, keys light only on other layers
+
+# ---- power and speed
+max_current_ma = 150       # LED current cap per half; 180 max (300 mA battery switch)
+idle_timeout_s = 30        # LEDs off after this long without a key press (0 = never)
+active_link_latency = 10   # while typing, the right half listens every 10+1 link events (worst
+                           # ~82 ms for layer colours, vs ~232 ms at RMK's 30); ~+34 uA on the
+                           # right half while active. 30 = leave RMK's setting alone.
+
+# ---- LED order on the PCB (D1..D21), same on both halves (the right half is mirrored).
+# T0-T2 = thumbs from the outer edge, RrCc = row r, column c counted from the outer edge.
+# Check it with the LED test key (RgbModeRgbtest).
+led_chain = ["T2", "T1", "T0", "R2C5", "R1C5", "R0C5", "R0C4", "R1C4", "R2C4", "R2C3", "R1C3",
+             "R0C3", "R0C2", "R1C2", "R2C2", "R2C1", "R1C1", "R0C1", "R0C0", "R1C0", "R2C0"]
+
+# ---- key colours, by what the key does. Classes: letter number symbol modifier navigation
+# editing (Esc Tab Enter Bksp Del Ins) space layer system (bootloader, lighting keys)
+# user (User0-User31) function media mouse other. Colours: "#rrggbb" or a name (white, red,
+# orange, amber, yellow, green, cyan, blue, purple, magenta, off).
+default_color = "#46465a"  # any class not listed below
+transparent_dim_percent = 30   # `_` keys show the layer below at this brightness
+
+[[class_color]]
+classes = ["letter"]
+color = "#0046ff"
+
+[[class_color]]
+classes = ["number"]
+color = "#00c8be"
+
+[[class_color]]
+classes = ["symbol"]
+color = "#6e32ff"
+
+[[class_color]]
+classes = ["modifier"]
+color = "#00ff6e"
+
+[[class_color]]
+classes = ["navigation"]
+color = "#00aaff"
+
+[[class_color]]
+classes = ["editing"]
+color = "#ff6e00"
+
+[[class_color]]
+classes = ["space"]
+color = "#0028a0"
+
+[[class_color]]
+classes = ["layer"]
+color = "#ff0096"
+
+[[class_color]]
+classes = ["system"]
+color = "#ff1400"
+
+[[class_color]]
+classes = ["user"]
+color = "amber"
+
+[[class_color]]
+classes = ["function"]
+color = "#9600ff"
+
+# Fixed colours on chosen keys of one layer. keys: "(row,col)" on the whole keyboard, as in
+# keyboard.toml [layout] (left half = columns 0-5, right half = 6-11).
+[[layer_override]]         # layer 1: the arrow cluster
+layer = 1
+keys = ["(0,3)", "(1,2)", "(1,3)", "(1,4)"]  # Up, Left, Down, Right in 3l's Num layer
+color = "white"
+
+# ---- key-press glow and animations
+[keypress]
+color = "#b4e6ff"          # a pressed key shows this colour
+fade_ms = 500              # and fades back over this long after release
+
+[power_on]                 # left-to-right sweep across both halves, on power-up and on waking
+color = "#b4e6ff"
+duration_ms = 900
+
+[charging]                 # plugging a half in: a wave from its inner edge outwards, on that half
+color = "#00ff50"
+duration_ms = 1200
+
+[low_battery]              # a wave on the low half: once when it drops below the %, and on each wake
+color = "red"
+duration_ms = 1200
+below_percent = 15
+
+[battery_gauge]            # @battery_gauge key: each half lights its battery % of its keys
+duration_ms = 3000         # (green from 50 %, yellow from 20 %, red below)

@@ -1,0 +1,24 @@
+# keybo-lighting: per-key RGB engine for the keybo split keyboard.
+# Written with Claude (AI-assisted), per the keybo AI policy.
+#
+# The engine is plain no_std Rust (no hardware, no RMK runtime), so it is unit tested on
+# the host:  cargo test -p keybo-lighting --features rmk,build --target x86_64-unknown-linux-gnu
+[package]
+name = "keybo-lighting"
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "Key colours, key-press glow and battery animations for the keybo keyboard, configured from lighting.toml"
+
+[features]
+default = []
+# Key categories from RMK key actions (used by the firmware and the tests).
+rmk = ["dep:rmk-types"]
+# Build-time config reader: lighting.toml -> Rust consts (used from build.rs).
+build = ["std", "dep:toml", "dep:serde"]
+std = []
+
+[dependencies]
+rmk-types = { version = "0.4", optional = true, default-features = false }
+serde = { version = "1", optional = true, features = ["derive"] }
+toml = { version = "0.8", optional = true }

@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "keybo")(type "KiCad")(uri "${KIPRJMOD}/lib/keybo.pretty")(options "")(descr "keybo custom footprints (from v0.4 project)"))
+)
